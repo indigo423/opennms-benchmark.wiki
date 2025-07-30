@@ -2,5 +2,5 @@
 - [[Introduction]]
 - Deployments
   - [[Core 1 Kafka Minion 1]]
-- [[Scenarios]]
+- Scenarios
   - [[Collectd SNMP and Kafka Producer]]
