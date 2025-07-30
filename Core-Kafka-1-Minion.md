@@ -1,8 +1,8 @@
-# 📐 Deployment Specifications
+# 📐 Deployment
 
 Efficiently use of hardware resources can be achieved with container deployments but introduce a lot of variables affecting the base line measurement. That makes it hard to predict how much of a workload a given deployment can handle.
 
-### Compute and Storage
+## Compute and Storage
 
 This benchmark lab is intended to give you a tool, that allows you to deploy 6 virtual machines.
 
@@ -24,11 +24,11 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 | Net-SNMP Simulator | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
 | Monitoring         | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
 
-### ⛓️ Networking
+## ⛓️ Networking
 
 ![](./assets/ck1m.png)
 
-#### Testing network address plan
+### Testing network address plan
 
 | Host       | Interface | IP Address       | Default gateway | Description               |
 |:-----------|:----------|:-----------------|:----------------|:--------------------------|
@@ -44,7 +44,7 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 |:-------------|:----------------|:----------------|:-------------------------|
 | 10.42.0.0/16 | `192.0.2.201`   | `192.0.2.129`   | Network with SNMP Agents |
 
-#### Management network address plan
+### Management network address plan
 
 | Host       | Interface | IP Address       | Default gateway | Description               |
 |:-----------|:----------|:-----------------|:----------------|:--------------------------|
@@ -55,7 +55,35 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 | monitoring | ens1      | `192.0.2.200/26` | 192.0.2.193     | Monitoring Managament     |
 | netsim     | ens1      | `192.0.2.201/26` | 192.0.2.193     | SNMP Simulator            |
 
+
+## Applications
+
+* Grafana: http://192.0.2.200:3000
+* OpenNMS Web UI: http://192.0.2.197:8980
+* Jaeger: http://192.0.2.200:16686
+* Kafka UI: http://192.0.2.198:8080
+
+
 # Configuration
+
+| Daemon           | Key configuration                                                                                  |
+|:-----------------|----------------------------------------------------------------------------------------------------|
+| Collectd         | 50 threads, 300 s interval SNMP, retries/timeout defaults                                          |
+| Kafka Producer   | Enabled and metric forwarding enabled                                                              |
+
+**Services enabled** 
+- Manager
+- TestLoadLibraries
+- Eventd
+- Alarmd
+- Collectd
+- Provisiond
+- JettyServer
+- KarafStartupMonitor
+
+**Configuration file**
+* [OpenNMS Core](https://github.com/indigo423/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/core/files)
+* [OpenNMS Minion](https://github.com/indigo423/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/minion/files)
 
 ## SNMP Simulator
 
@@ -145,9 +173,3 @@ Deployment of the OpenNMS stack
 cd ansible-opennms
 ansible-playbook --user azureuser --become -i ../opennms-lab-inventory.yml opennms-playbook.yml --extra-vars="@../opennms-lab-vars.yml"
 ```
-
-**Application URLS**
-* Grafana: http://192.0.2.200:3000
-* OpenNMS Web UI: http://192.0.2.197:8980
-* Jaeger: http://192.0.2.200:16686
-* Kafka UI: http://192.0.2.198:8080
