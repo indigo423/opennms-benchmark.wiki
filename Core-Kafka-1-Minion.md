@@ -6,15 +6,23 @@ Efficiently use of hardware resources can be achieved with container deployments
 
 This benchmark lab is intended to give you a tool, that allows you to deploy 6 virtual machines.
 
-| Component          | CPU | RAM | Disk | Network       | Description                 |
-|:-------------------|:---:|:---:|:----:|:-------------:|:----------------------------|
-| OpenNMS Core       | 4   | 8GB | 50GB | 1Gbps (<10ms) | OpenNMS Horizon 33.1.8      |
-| PostgreSQL         | 2   | 8GB | 50GB | 1Gbps (<10ms) | PostgreSQL 15               |
-| Apache Kafka       | 4   | 8GB | 50GB | 1Gbps (<10ms) | Kafka 3.9.1                 |
-| OpenNMS Minion     | 2   | 4GB | 50GB | 1Gbps (<10ms) | Meridian Minion 2024        |
-| Net-SNMP Simulator | 4   | 8GB | 50GB | 1Gbps (<10ms) | Net-SNMP Agent              |
-| Monitoring         | 2   | 4GB | 50GB | 1Gbps (<10ms) | Prometheus, Jaeger, Grafana |
+| Component          | CPU | RAM  | Disk | Network | Description                 |
+|:-------------------|:---:|:----:|:----:|:-------:|:----------------------------|
+| OpenNMS Core       |  4  | 16GB | 30GB | 10Gbps  | OpenNMS Horizon 33.1.8      |
+| PostgreSQL         |  4  | 8GB  | 30GB | 10Gbps  | PostgreSQL 15               |
+| Apache Kafka       |  4  | 8GB  | 30GB | 10Gbps  | Kafka 3.9.1                 |
+| OpenNMS Minion     |  4  | 8GB  | 30GB | 10Gbps  | Horizon Minion 33.1.8       |
+| Net-SNMP Simulator |  4  | 8GB  | 30GB | 10Gbps  | Net-SNMP Agent              |
+| Monitoring         |  4  | 8GB  | 30GB | 10Gbps  | Prometheus, Jaeger, Grafana |
 
+| Component          | Azure SKU        | CPU Type                                      | IOPS Cap |
+|:-------------------|:-----------------|:----------------------------------------------|:--------:|
+| OpenNMS Core       | Standard_B4s_v2  | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
+| PostgreSQL         | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
+| Apache Kafka       | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
+| OpenNMS Minion     | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
+| Net-SNMP Simulator | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
+| Monitoring         | Standard_B4ls_v2 | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz |   3570   |
 
 ### ⛓️ Networking
 
