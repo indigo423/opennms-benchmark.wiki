@@ -1,6 +1,6 @@
 # 👩‍🔬 Benchmark Lab
 - [[Introduction]]
 - Deployments
-  - [[Core 1 Kafka Minion 1]]
+  - [[Core-Kafka-1-Minion]]
 - Scenarios
   - [[Collectd SNMP and Kafka Producer]]
