@@ -1,4 +1,11 @@
-This Scenario is 
+This scenario for this experiment is for the use case when OpenNMS is running in a larger monitoring application stack.
+The Core service is used as an SNMP performance metric collector.
+Collected metrics are forwarded via the "metrics" topic to a northbound monitoring system via Kafka.
+The OpenNMS server itself is not persisting any performance metrics itself.
+
+![](./assets/collectd-mediation.drawio.png)
+
+For testing the deployment is used described in [[Core-Kafka-1-Minion]].
 
 ## 🎯 Goals
 
@@ -16,3 +23,6 @@ This Scenario is
 * We would ignore for now workload mixes because of a large set of combinations, e.g. Pollerd + Collectd, Syslog + SNMP Traps, Flows and Traps
 * Ignore service outages and network latency to provide a base line as an orientation
 
+
+
+## Experiment 1

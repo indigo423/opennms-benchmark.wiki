@@ -1,0 +1,88 @@
+<mxfile host="drawio.no42.org" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15" version="28.0.7">
+  <diagram name="Page-1" id="tBQsmVrKrl0m6cy_p_YZ">
+    <mxGraphModel dx="1077" dy="438" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="X_ieP4wa_tknlClLS9Ve-4" value="Core" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=bottom;" parent="1" vertex="1">
+          <mxGeometry x="40" y="160" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="X_ieP4wa_tknlClLS9Ve-2" value="Kafka Producer" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="100" y="170" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-7" value="Kafka" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=bottom;" parent="1" vertex="1">
+          <mxGeometry x="360" y="120" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-8" value="metrics" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="414" y="180" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-9" value="alarms" style="rounded=0;whiteSpace=wrap;html=1;fontColor=#B3B3B3;" parent="1" vertex="1">
+          <mxGeometry x="414" y="200" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-10" value="events" style="rounded=0;whiteSpace=wrap;html=1;fontColor=#B3B3B3;" parent="1" vertex="1">
+          <mxGeometry x="414" y="220" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-11" value="&amp;lt;opennms-internal&amp;gt;" style="rounded=0;whiteSpace=wrap;html=1;fontColor=#00CC00;" parent="1" vertex="1">
+          <mxGeometry x="414" y="160" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-12" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="X_ieP4wa_tknlClLS9Ve-2" target="DOP7SVhEdnlDCh_diJSV-8" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="360" as="sourcePoint" />
+            <mxPoint x="440" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-13" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="X_ieP4wa_tknlClLS9Ve-2" target="DOP7SVhEdnlDCh_diJSV-9" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="100" y="270" as="sourcePoint" />
+            <mxPoint x="294" y="270" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="300" y="190" />
+              <mxPoint x="330" y="210" />
+              <mxPoint x="370" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-14" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" target="DOP7SVhEdnlDCh_diJSV-10" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="190" as="sourcePoint" />
+            <mxPoint x="444" y="360" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="300" y="190" />
+              <mxPoint x="330" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-15" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="1" vertex="1">
+          <mxGeometry x="70" y="280" width="60" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-16" value="" style="endArrow=none;html=1;rounded=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="DOP7SVhEdnlDCh_diJSV-15" target="X_ieP4wa_tknlClLS9Ve-4" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="360" as="sourcePoint" />
+            <mxPoint x="440" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-17" value="Time Series Storage: OSGi" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="340" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-18" value="Eventd" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="90" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-19" value="Collectd" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="130" y="90" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-24" value="" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.542;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="X_ieP4wa_tknlClLS9Ve-4" target="DOP7SVhEdnlDCh_diJSV-19" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="220" y="170" as="sourcePoint" />
+            <mxPoint x="270" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DOP7SVhEdnlDCh_diJSV-25" value="" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.542;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="79.88" y="160" as="sourcePoint" />
+            <mxPoint x="79.88" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
