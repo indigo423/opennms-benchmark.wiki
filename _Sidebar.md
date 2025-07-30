@@ -1,3 +1,3 @@
 # Benchmark Lab
-* Deployments
+* [Deployments](Home.md)
 * Scenarios
