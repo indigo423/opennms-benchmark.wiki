@@ -1,3 +1,3 @@
-# Benchmark Lab
+# 👩‍🔬 Benchmark Lab
 * [Deployments](Home.md)
 * Scenarios
