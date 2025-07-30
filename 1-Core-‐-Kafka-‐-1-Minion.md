@@ -1,4 +1,4 @@
-# 📐 Lab Design
+# 📐 Deployment Design
 
 Efficiently use of hardware resources can be achieved with container deployments but introduce a lot of variables affecting the base line measurement. That makes it hard to predict how much of a workload a given deployment can handle.
 
