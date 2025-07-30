@@ -69,4 +69,12 @@ Adding batch 02 to the inventory for nodes 1023 till 2045
 ./provisioning.sh 02
 ```
 
+## SNMP Metric Collection
+
+| Nodes                    | Metrics per 5 minutes | Metrics per second |
+|:-------------------------|:----------------------|:-------------------|
+| 1022 Nodes * 176 Metrics | 179.872               | ~600               |
+| 2045 Nodes * 176 Metrics | 359.920               | ~1200              |
+
+
 # Result Assets
