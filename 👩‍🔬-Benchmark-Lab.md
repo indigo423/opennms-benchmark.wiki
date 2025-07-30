@@ -1,5 +1,3 @@
-# 👩‍🔬 Benchmark Lab
-
 Running OpenNMS components in various environments and workloads, makes it complicated to size and scale.
 Especially when you want to size it for extremely large deployments.
 There are various challenges that make this a complicated task:
