@@ -18,7 +18,7 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 
 ### ⛓️ Networking
 
-![](./assets/benchmark-network.drawio.png)
+![](./assets/ck1m.png)
 
 #### Testing network address plan
 

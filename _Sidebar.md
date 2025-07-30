@@ -1,5 +1,5 @@
 # 👩‍🔬 Benchmark Lab
-- [[Introduction]]
+- [[Home]]
 - Deployments
   - [[Core-Kafka-1-Minion]]
 - Scenarios
