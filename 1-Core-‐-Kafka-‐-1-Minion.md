@@ -1,4 +1,4 @@
-## 📐 Lab Design
+# 📐 Lab Design
 
 Efficiently use of hardware resources can be achieved with container deployments but introduce a lot of variables affecting the base line measurement. That makes it hard to predict how much of a workload a given deployment can handle.
 
@@ -47,9 +47,9 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 | monitoring | ens1      | `192.0.2.200/26` | 192.0.2.193     | Monitoring Managament     |
 | netsim     | ens1      | `192.0.2.201/26` | 192.0.2.193     | SNMP Simulator            |
 
-## Configuration
+# Configuration
 
-### SNMP Simulator
+## SNMP Simulator
 
 To simulate a larger set of network agents on the `netsim` Linux host, we can install a local route to a large set of IP addresses.
 
