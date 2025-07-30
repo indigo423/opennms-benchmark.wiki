@@ -63,28 +63,6 @@ This benchmark lab is intended to give you a tool, that allows you to deploy 6 v
 * Jaeger: http://192.0.2.200:16686
 * Kafka UI: http://192.0.2.198:8080
 
-
-# Configuration
-
-| Daemon           | Key configuration                                                                                  |
-|:-----------------|----------------------------------------------------------------------------------------------------|
-| Collectd         | 50 threads, 300 s interval SNMP, retries/timeout defaults                                          |
-| Kafka Producer   | Enabled and metric forwarding enabled                                                              |
-
-**Services enabled** 
-- Manager
-- TestLoadLibraries
-- Eventd
-- Alarmd
-- Collectd
-- Provisiond
-- JettyServer
-- KarafStartupMonitor
-
-**Configuration file**
-* [OpenNMS Core](https://github.com/indigo423/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/core/files)
-* [OpenNMS Minion](https://github.com/indigo423/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/minion/files)
-
 ## SNMP Simulator
 
 To simulate a larger set of network agents on the `netsim` Linux host, we can install a local route to a large set of IP addresses.

@@ -9,20 +9,64 @@ For testing the deployment is used described in [[Core-Kafka-1-Minion]].
 
 ## 🎯 Goals
 
-* Provide an optimal performance baseline about the maximum handled SNMP metrics collected from a set of Nodes running Net-SNMP with default settings, through a Minion via Apache Kafka.
-* Provide an Optimal Performance Baseline about the maximum of receivable SNMPv2 traps through one Minion via Apache Kafka with default settings.
-* Provide an Optimal Performance Baseline about the maximum receivable Syslog messages through one Minion via Apache Kafka with default settings.
-* Build a GitHub repository which makes this tasks repeatable with different hardware specifications
-* Build a framework where we can add experiments with additional features and allows increasing the complexity
-* Deployment of the components can be done using [Ansible OpenNMS](https://github.com/opennms-forge/ansible-opennms) roles on the VM's natively
-* If k8s is required, the Core instance could run a single node k8s cluster and  [OpenNMS Helm charts](https://github.com/opennms/helm-charts) can be used.
+* Identify how many nodes and metrics can be reliable collected
+* Use standard data collection for a Linux Net-SNMP agent
+* Capture performance characteristics for the main components:
+  * Database: CPU, Memory, Load, Network
+  * Core: CPU,Memory, Load, Network
+  * Kafka: CPU,Memory, Load, Network
+  * Minion: CPU,Memory, Load, Network
+  * SNMP Simulator: CPU,Memory, Load, Network
 
 ## 🧟 Non-Goals
 
 * For the first iteration to build out this environment. We ignore a few parts to reduce complexity and speed up progress and preserve some of these topics for further iterations.
-* We would ignore for now workload mixes because of a large set of combinations, e.g. Pollerd + Collectd, Syslog + SNMP Traps, Flows and Traps
-* Ignore service outages and network latency to provide a base line as an orientation
-
-
+* Ignore mixed workloads because of a large set of combinations, e.g. Pollerd + Collectd, Syslog + SNMP Traps, Flows and Traps
+* Ignore service outages and network latency
 
 ## Experiment 1
+
+# Configuration
+
+| Daemon         | Key configuration                                                                                  |
+|:---------------|----------------------------------------------------------------------------------------------------|
+| Collectd       | 50 threads, 300 s interval SNMP, retries/timeout defaults                                          |
+| Kafka Producer | Enabled and metric forwarding enabled                                                              |
+
+## OpenNMS Core Services
+
+For this experiment the following daemons in the `service-configuration.xml` where enabled:
+- Manager
+- TestLoadLibraries
+- Eventd
+- Alarmd
+- Collectd
+- Provisiond
+- JettyServer
+- KarafStartupMonitor
+
+## Java Virtual Machine Settings
+
+- `JAVA_HEAP_SIZE: 8192`
+- `JAVA_INITIAL_HEAP_SIZE: 8192`
+- `ADDITIONAL_MANAGER_OPTIONS: "-XX:+UseZGC -javaagent:/opt/prom-jmx-exporter/jmx_prometheus_javaagent.jar=9299:/opt/prom-jmx-exporter/config.yaml"`
+
+## Configuration files
+
+* [OpenNMS Core](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/core/files)
+* [OpenNMS Minion](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/roles/minion/files)
+
+## Requisition
+
+To increase the load to the system, requisition files in a batch size of 1022 nodes where created.
+For each batch a foreign-source without any detectors and policies are provided.
+
+* [Requisitions](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmp/requisition)
+* Provisioning via ReST using the [provisioning.sh](https://github.com/opennms-forge/opennms-benchmark/blob/main/experiments/c1km1_4c16g_kfk_pm_snmp/requisition/provisioning.sh) script
+
+Adding batch 02 to the inventory for nodes 1023 till 2045
+```bash
+./provisioning.sh 02
+```
+
+# Result Assets
