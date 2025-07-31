@@ -24,14 +24,22 @@ For testing the deployment is used described in [[Core-Kafka-1-Minion]].
 * Ignore mixed workloads because of a large set of combinations, e.g. Pollerd + Collectd, Syslog + SNMP Traps, Flows and Traps
 * Ignore service outages and network latency
 
-## Experiment 1
+# Experiment 1
 
-# Configuration
+## Goal
 
-| Daemon         | Key configuration                                                                                  |
-|:---------------|----------------------------------------------------------------------------------------------------|
-| Collectd       | 50 threads, 300 s interval SNMP, retries/timeout defaults                                          |
-| Kafka Producer | Enabled and metric forwarding enabled                                                              |
+* Collectd load behaviour by increasing workload incrementally
+* Identify resource constraints and increasing workload affecting, Core, PostgreSQL, Minion and Kafka
+* Identify the number of nodes in the given setup when it turns into an overload situation
+* 
+
+## Configuration
+
+| Component       | Description                                              |
+|:----------------|----------------------------------------------------------|
+| Collectd        | 50 threads, 300s interval SNMP, retries/timeout defaults |
+| Kafka Producer  | Enabled and metric forwarding enabled                    |
+| Network Latency | Low latency no SNMP outages                              |
 
 ## OpenNMS Core Services
 
@@ -47,9 +55,43 @@ For this experiment the following daemons in the `service-configuration.xml` whe
 
 ## Java Virtual Machine Settings
 
-- `JAVA_HEAP_SIZE: 8192`
-- `JAVA_INITIAL_HEAP_SIZE: 8192`
-- `ADDITIONAL_MANAGER_OPTIONS: "-XX:+UseZGC -javaagent:/opt/prom-jmx-exporter/jmx_prometheus_javaagent.jar=9299:/opt/prom-jmx-exporter/config.yaml"`
+Content: `opennms.conf` 
+```
+JAVA_HEAP_SIZE=8192
+JAVA_INITIAL_HEAP_SIZE=8192
+ADDITIONAL_MANAGER_OPTIONS="-XX:+UseG1GC -javaagent:/opt/prom-jmx-exporter/jmx_prometheus_javaagent.jar=9299:/opt/prom-jmx-exporter/config.yaml"
+```
+
+## PostgreSQL 15
+
+Content: `postgresql.conf`
+```
+# DB Version: 15
+# OS Type: linux
+# DB Type: mixed
+# Total Memory (RAM): 7 GB
+# CPUs num: 4
+# Connections num: 100
+# Data Storage: hdd
+
+max_connections = 100
+shared_buffers = 1792MB
+effective_cache_size = 5376MB
+maintenance_work_mem = 448MB
+checkpoint_completion_target = 0.9
+wal_buffers = 16MB
+default_statistics_target = 100
+random_page_cost = 4
+effective_io_concurrency = 2
+work_mem = 8822kB
+huge_pages = off
+min_wal_size = 1GB
+max_wal_size = 4GB
+max_worker_processes = 4
+max_parallel_workers_per_gather = 2
+max_parallel_workers = 4
+max_parallel_maintenance_workers = 2
+```
 
 ## Configuration files
 
@@ -66,15 +108,26 @@ For each batch a foreign-source without any detectors and policies are provided.
 
 Adding batch 02 to the inventory for nodes 1023 till 2045
 ```bash
-./provisioning.sh 02
+./provisioning.sh [ 01 | 02 | 03 | 04 | 05 ]
 ```
 
 ## SNMP Metric Collection
 
-| Nodes                    | Metrics per 5 minutes | Metrics per second |
-|:-------------------------|:----------------------|:-------------------|
-| 1022 Nodes * 176 Metrics | 179.872               | ~600               |
-| 2045 Nodes * 176 Metrics | 359.920               | ~1200              |
+Load is increased by deploying batches of nodes every 30 minutes
 
+| Batch |  Nodes                   | Metrics per 5 minutes | Metrics per second |
+|:-----:|--------------------------|:----------------------|:-------------------|
+|  01   | 1022 Nodes * 176 Metrics | 179.872               | ~600               |
+|  02   | 2045 Nodes * 176 Metrics | 359.920               | ~1200              |
+|  03   | 3068 Nodes * 176 Metrics | 539.968               | ~1800              |
+|  04   | 4091 Nodes * 176 Metrics | 720.016               | ~2400              |
+|  05   | 5114 Nodes * 176 Metrics | 900.064               | ~3000              |
 
 # Result Assets
+
+Test plan:
+
+| Time             | Action                                       |
+|:-----------------|:---------------------------------------------|
+| 2025-07-31 15:50 | Startup with 2 nodes, OpenNMS and the Minion |
+| 2025-07-31 16:00 | Provisioning batch 01                        |
