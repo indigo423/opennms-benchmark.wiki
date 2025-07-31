@@ -115,13 +115,16 @@ Adding batch 02 to the inventory for nodes 1023 till 2045
 
 Load is increased by deploying batches of nodes every 30 minutes
 
-| Batch |  Nodes                   | Metrics per 5 minutes | Metrics per second |
+| Batch | Nodes                    | Metrics per 5 minutes | Metrics per second |
 |:-----:|--------------------------|:----------------------|:-------------------|
 |  01   | 1022 Nodes * 176 Metrics | 179.872               | ~600               |
 |  02   | 2045 Nodes * 176 Metrics | 359.920               | ~1200              |
 |  03   | 3068 Nodes * 176 Metrics | 539.968               | ~1800              |
 |  04   | 4091 Nodes * 176 Metrics | 720.016               | ~2400              |
 |  05   | 5114 Nodes * 176 Metrics | 900.064               | ~3000              |
+|  06   | 6137 Nodes * 176 Metrics | 1.080.112             | ~3600              |
+|  07   | 7160 Nodes * 176 Metrics | 1.260.160             | ~4200              |
+|  08   | 8183 Nodes * 176 Metrics | 1.440.208             | ~4800              |
 
 # Result Assets
 
@@ -130,4 +133,11 @@ Test plan:
 | Time             | Action                                       |
 |:-----------------|:---------------------------------------------|
 | 2025-07-31 15:50 | Startup with 2 nodes, OpenNMS and the Minion |
-| 2025-07-31 16:00 | Provisioning batch 01                        |
+| 2025-07-31 16:30 | Provisioning batch 01                        |
+| 2025-07-31 17:00 | Provisioning batch 02                        |
+| 2025-07-31 17:30 | Provisioning batch 03                        |
+| 2025-07-31 18:00 | Provisioning batch 04                        |
+| 2025-07-31 18:30 | Provisioning batch 05                        |
+| 2025-07-31 19:00 | Provisioning batch 06                        |
+| 2025-07-31 19:30 | Provisioning batch 07                        |
+| 2025-07-31 20:00 | Provisioning batch 08                        |
