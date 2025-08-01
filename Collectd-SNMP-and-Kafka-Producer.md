@@ -137,6 +137,7 @@ Load is increased by deploying batches of nodes every 30 minutes
 | 2025-07-31 17:30 | Provisioning batch 04                        |
 | 2025-07-31 18:00 | Provisioning batch 05                        |
 | 2025-07-31 18:30 | Provisioning batch 06                        |
+| 2025-07-31 20:00 | Provisioning batch 07 broke it               |
 
 | Reporting time | 2025-07-31 15:52:00 to 2025-07-31 20:42:26 |
 |:---------------|:-------------------------------------------|
