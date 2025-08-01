@@ -157,6 +157,8 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 ![](assets/experiment-01/network-database.png)
 
+[Full Node Exporter Database](assets/experiment-01/full-node-exporter-database.png)
+
 ### OpenNMS Core
 
 ![](assets/experiment-01/cpu-basic-core.png)
@@ -166,6 +168,8 @@ Load is increased by deploying batches of nodes every 30 minutes
 ![](assets/experiment-01/memory-core.png)
 
 ![](assets/experiment-01/network-core.png)
+
+[Full Node Exporter Core](assets/experiment-01/full-node-exporter-core.png)
 
 ### Kafka
 
@@ -177,6 +181,8 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 ![](assets/experiment-01/network-kafka.png)
 
+[Full Node Exporter Kafka](assets/experiment-01/full-node-exporter-kafka.png)
+
 ### OpenNMS Minion
 
 ![](assets/experiment-01/cpu-basic-minion.png)
@@ -185,7 +191,10 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 ![](assets/experiment-01/memory-minion.png)
 
-![](assets/experiment-01/network-kafka.png)
+![](assets/experiment-01/network-minion.png)
+
+[Full Node Exporter Minion](assets/experiment-01/full-node-exporter-minion.png)
+
 
 ### SNMP Simulator
 
@@ -195,5 +204,6 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 ![](assets/experiment-01/memory-snmpsim.png)
 
-![](assets/experiment-01/network-kafka.png)
+![](assets/experiment-01/network-snmpsim.png)
 
+[Full Node Exporter SNMP Simulator](assets/experiment-01/full-node-exporter-snmpsim.png)
