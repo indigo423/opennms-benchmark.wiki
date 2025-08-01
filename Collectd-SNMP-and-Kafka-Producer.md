@@ -113,7 +113,8 @@ Adding batch 02 to the inventory for nodes 1023 till 2045
 
 ## SNMP Metric Collection
 
-Load is increased by deploying batches of nodes every 30 minutes
+Load is increased by deploying batches of nodes every 30 minutes.
+I kept batch 06 running for a longer period of time to see if it's stable.
 
 | Batch | Nodes                    | Metrics per 5 minutes | Metrics per second |
 |:-----:|--------------------------|:----------------------|:-------------------|
@@ -124,14 +125,13 @@ Load is increased by deploying batches of nodes every 30 minutes
 |  05   | 5114 Nodes * 176 Metrics | 900.064               | ~3000              |
 |  06   | 6137 Nodes * 176 Metrics | 1.080.112             | ~3600              |
 |  07   | 7160 Nodes * 176 Metrics | 1.260.160             | ~4200              |
-|  08   | 8183 Nodes * 176 Metrics | 1.440.208             | ~4800              |
 
 # Result Assets
 
 | Test plan        | Action                                       |
 |:-----------------|:---------------------------------------------|
 | 2025-07-31 15:50 | Startup with 2 nodes, OpenNMS and the Minion |
-| 2025-07-31 16:ß0 | Provisioning batch 01                        |
+| 2025-07-31 16:00 | Provisioning batch 01                        |
 | 2025-07-31 16:30 | Provisioning batch 02                        |
 | 2025-07-31 17:00 | Provisioning batch 03                        |
 | 2025-07-31 17:30 | Provisioning batch 04                        |
