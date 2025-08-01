@@ -128,16 +128,72 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 # Result Assets
 
-Test plan:
-
-| Time             | Action                                       |
+| Test plan        | Action                                       |
 |:-----------------|:---------------------------------------------|
 | 2025-07-31 15:50 | Startup with 2 nodes, OpenNMS and the Minion |
-| 2025-07-31 16:30 | Provisioning batch 01                        |
-| 2025-07-31 17:00 | Provisioning batch 02                        |
-| 2025-07-31 17:30 | Provisioning batch 03                        |
-| 2025-07-31 18:00 | Provisioning batch 04                        |
-| 2025-07-31 18:30 | Provisioning batch 05                        |
-| 2025-07-31 19:00 | Provisioning batch 06                        |
-| 2025-07-31 19:30 | Provisioning batch 07                        |
-| 2025-07-31 20:00 | Provisioning batch 08                        |
+| 2025-07-31 16:ß0 | Provisioning batch 01                        |
+| 2025-07-31 16:30 | Provisioning batch 02                        |
+| 2025-07-31 17:00 | Provisioning batch 03                        |
+| 2025-07-31 17:30 | Provisioning batch 04                        |
+| 2025-07-31 18:00 | Provisioning batch 05                        |
+| 2025-07-31 18:30 | Provisioning batch 06                        |
+
+| Reporting time | 2025-07-31 15:52:00 to 2025-07-31 20:42:26 |
+|:---------------|:-------------------------------------------|
+
+## OpenNMS Internal Metrics
+
+![](assets/experiment-01/collectd-threads.png)
+
+## System Metrics
+
+### Database
+
+![](assets/experiment-01/cpu-basic-database.png)
+
+![](assets/experiment-01/context-switches-database.png)
+
+![](assets/experiment-01/memory-database.png)
+
+![](assets/experiment-01/network-database.png)
+
+### OpenNMS Core
+
+![](assets/experiment-01/cpu-basic-core.png)
+
+![](assets/experiment-01/context-switches-core.png)
+
+![](assets/experiment-01/memory-core.png)
+
+![](assets/experiment-01/network-core.png)
+
+### Kafka
+
+![](assets/experiment-01/cpu-basic-kafka.png)
+
+![](assets/experiment-01/context-switches-kafka.png)
+
+![](assets/experiment-01/memory-kafka.png)
+
+![](assets/experiment-01/network-kafka.png)
+
+### OpenNMS Minion
+
+![](assets/experiment-01/cpu-basic-minion.png)
+
+![](assets/experiment-01/context-switches-minion.png)
+
+![](assets/experiment-01/memory-minion.png)
+
+![](assets/experiment-01/network-kafka.png)
+
+### SNMP Simulator
+
+![](assets/experiment-01/cpu-basic-snmpsim.png)
+
+![](assets/experiment-01/context-switches-snmpsim.png)
+
+![](assets/experiment-01/memory-snmpsim.png)
+
+![](assets/experiment-01/network-kafka.png)
+
