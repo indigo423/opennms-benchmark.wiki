@@ -146,6 +146,10 @@ Load is increased by deploying batches of nodes every 30 minutes
 
 ![](assets/experiment-01/collectd-threads.png)
 
+![](assets/experiment-01/jvm-core-gc.png)
+
+![](assets/experiment-01/jvm-core-heap.png)
+
 ## System Metrics
 
 ### Database
