@@ -136,14 +136,26 @@ Load is increased by sending various SNMP traps in batches to the Minion.
 
 ## OpenNMS Internal Metrics
 
+[Full internal OpenNMS Core](assets/experiment-02/snmp-trap-reception-full-internal.png)
+
 ## System Metrics
 
 ### Database
 
+[Full Node Exporter Database](assets/experiment-02/full-node-exporter-database.png)
+
 ### OpenNMS Core
+
+[Full Node Exporter Core](assets/experiment-02/full-node-exporter-core.png)
 
 ### Kafka
 
+[Full Node Exporter Kafka](assets/experiment-02/full-node-exporter-kafka.png)
+
 ### OpenNMS Minion
 
+[Full Node Exporter Minion](assets/experiment-02/full-node-exporter-minion.png)
+
 ### SNMP Simulator
+
+[Full Node Exporter SNMP Simulator](assets/experiment-02/full-node-exporter-snmpsim.png)
