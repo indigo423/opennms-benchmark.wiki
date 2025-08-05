@@ -31,7 +31,7 @@ For this experiment the deployment is used from [[Core-Kafka-1-Minion]].
 
 ## Goal
 
-* Collectd load behaviour by increasing workload incrementally
+* Collectd load behavior by increasing workload incrementally
 * Identify resource constraints and increasing workload affecting, Core, PostgreSQL, Minion and Kafka
 * Identify the number of nodes in the given setup when it turns into an overload situation
 
