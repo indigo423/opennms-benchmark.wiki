@@ -112,29 +112,54 @@ The SNMP traps for a load test are sent to a single node.
 
 Load is increased by sending various SNMP traps in batches to the Minion.
 
-| Batch | volume                | Traps total per batch | Load Duration |
-|:-----:|-----------------------|:----------------------|---------------|
-|  01   | 100 traps per second  | 90.000                | 15 minutes    |
-|  02   | 500 traps per second  | 450.000               | 15 minutes    |
-|  03   | 1000 traps per second | 900.000               | 15 minutes    |
-|  04   | 2500 traps per second | 2.225.000             | 15 minutes    |
-|  05   | 5000 traps per second | 4.500.000             | 15 mintues    |
+> [!NOTE]
+> The traps per second measurements are taken from a 15 second sampling window.
+
+| Batch | volume                 | Traps total per batch | Load Duration |
+|:-----:|------------------------|:----------------------|---------------|
+|  01   | ~100 traps per second  | 90.000                | 16m 15s       |
+|  02   | ~500 traps per second  | 450.000               | 17m 30s       |
+|  03   | ~1000 traps per second | 900.000               | 17m 45s       |
+|  04   | ~2000 traps per second | 1.800.000             | 18m           |
+|  05   | ~4000 traps per second | 3.600.000             | 17m 45s       |
 
 # Result Assets
 
-| Test plan        | Action         |
-|:-----------------|:---------------|
-| 2025-08-05 15:50 | start batch 01 |
-| 2025-08-05 16:ß0 | start batch 02 |
-| 2025-08-05 16:30 | start batch 03 |
-| 2025-08-05 17:00 | start batch 04 |
-| 2025-08-05 17:30 | start batch 05 |
+Measurements taken from Trapd running on the Core system, persisting the events into the PosgreSQL database.
 
+| Test plan           | Action         | Finished Sending              | Trapd Processing time  | Traps per second | In database |
+|:--------------------|:---------------|:------------------------------|:----------------------:|:----------------:|:-----------:|
+| 2025-08-05 22:23:00 | start batch 01 | 2025-08-05 22:39:15 [16m 15s] |        16m 30s         |       ~97        |   90.000    |
+| 2025-08-05 22:45:15 | start batch 02 | 2025-08-05 23:02:45 [17m 30s] |        17m 30s         |       ~460       |   450.000   |
+| 2025-08-05 23:08:00 | start batch 03 | 2025-08-05 23:25:45 [17m 45s] |        17m 45s         |       ~890       |   900.000   |
+| 2025-08-05 23:31:30 | start batch 04 | 2025-08-05 23:49:30 [18m]     |          18m           |      ~1780       |  1.800.000  |
+| 2025-08-05 23:55:45 | start batch 05 | 2025-08-05 00:13:30 [17m 45s] |        23m 15s         |      ~2800       |  3.600.000  |
 
-| Reporting time | 2025-07-31 15:52:00 to 2025-07-31 20:42:26 |
+> [!IMPORTANT]
+> We can see a limit with the default settings around 2800 traps per second.
+> What's interesting, we don't see any saturation on dependencies like PostgreSQL, Core, Kafka or the Minion.
+> As all traps are forwarded from the Minion to Kafka in time, we don't lose traps.
+
+| Reporting time | 2025-08-05 22:10:00 to 2025-08-06 00:25:00 |
 |:---------------|:-------------------------------------------|
 
+> [!NOTE]
+> The time for the systems and database is UTC.
+> Grafana used UTC+2 for the reporting which explains the 2 hour time difference in the SQL queries.
+
+![](assets/experiment-02/sql-verification-90000.png)
+
+![](assets/experiment-02/sql-verification-450000.png)
+
+![](assets/experiment-02/sql-verification-900000.png)
+
+![](assets/experiment-02/sql-verification-1800000.png)
+
+![](assets/experiment-02/sql-verification-3600000.png)
+
 ## OpenNMS Internal Metrics
+
+![](assets/experiment-02/snmp-trap-reception.png)
 
 [Full internal OpenNMS Core](assets/experiment-02/snmp-trap-reception-full-internal.png)
 
@@ -142,20 +167,60 @@ Load is increased by sending various SNMP traps in batches to the Minion.
 
 ### Database
 
+![](assets/experiment-02/cpu-basic-database.png)
+
+![](assets/experiment-02/context-switches-database.png)
+
+![](assets/experiment-02/memory-database.png)
+
+![](assets/experiment-02/network-database.png)
+
 [Full Node Exporter Database](assets/experiment-02/full-node-exporter-database.png)
 
 ### OpenNMS Core
+
+![](assets/experiment-02/cpu-basic-core.png)
+
+![](assets/experiment-02/context-switches-core.png)
+
+![](assets/experiment-02/memory-core.png)
+
+![](assets/experiment-02/network-core.png)
 
 [Full Node Exporter Core](assets/experiment-02/full-node-exporter-core.png)
 
 ### Kafka
 
+![](assets/experiment-02/cpu-basic-kafka.png)
+
+![](assets/experiment-02/context-switches-kafka.png)
+
+![](assets/experiment-02/memory-kafka.png)
+
+![](assets/experiment-02/network-kafka.png)
+
 [Full Node Exporter Kafka](assets/experiment-02/full-node-exporter-kafka.png)
 
 ### OpenNMS Minion
 
+![](assets/experiment-02/cpu-basic-minion.png)
+
+![](assets/experiment-02/context-switches-minion.png)
+
+![](assets/experiment-02/memory-minion.png)
+
+![](assets/experiment-02/network-minion.png)
+
 [Full Node Exporter Minion](assets/experiment-02/full-node-exporter-minion.png)
 
 ### SNMP Simulator
+
+![](assets/experiment-02/cpu-basic-snmpsim.png)
+
+![](assets/experiment-02/context-switches-snmpsim.png)
+
+![](assets/experiment-02/memory-snmpsim.png)
+
+![](assets/experiment-02/network-snmpsim.png)
 
 [Full Node Exporter SNMP Simulator](assets/experiment-02/full-node-exporter-snmpsim.png)
