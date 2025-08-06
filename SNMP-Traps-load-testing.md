@@ -27,7 +27,7 @@ For this experiment the deployment is used from [[Core-Kafka-1-Minion]].
 * Alarm lifecycle processing based on SNMP Traps
 * Kernel parameters for UDP socket tuning 
 
-# Experiment 1
+# Experiment 02
 
 ## Goal
 

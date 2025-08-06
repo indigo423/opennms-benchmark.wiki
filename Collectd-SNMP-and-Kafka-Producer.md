@@ -24,7 +24,7 @@ For testing the deployment is used described in [[Core-Kafka-1-Minion]].
 * Ignore mixed workloads because of a large set of combinations, e.g. Pollerd + Collectd, Syslog + SNMP Traps, Flows and Traps
 * Ignore service outages and network latency
 
-# Experiment 1
+# Experiment 01
 
 ## Goal
 
