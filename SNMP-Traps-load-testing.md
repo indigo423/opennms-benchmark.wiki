@@ -6,8 +6,6 @@ As a SNMP trap example the `uei.opennms.org/generic/traps/SNMP_Cold_Start` is ge
 
 ![](./assets/experiment-02/snmp-trap-load-test.drawio.png)
 
-For this experiment the deployment is used from [[Core-Kafka-1-Minion]].
-
 ## 🎯 Goals
 
 * Identify how many SNMP Traps can be reliably processed without data loss

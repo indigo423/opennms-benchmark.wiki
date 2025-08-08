@@ -5,8 +5,6 @@ The OpenNMS server itself is not persisting any performance metrics itself.
 
 ![](./assets/collectd-mediation.drawio.png)
 
-For testing the deployment is used described in [[Core-Kafka-1-Minion]].
-
 ## 🎯 Goals
 
 * Identify how many nodes and metrics can be reliable collected
