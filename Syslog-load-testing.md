@@ -26,6 +26,8 @@ OpenNMS Alarmd is not configured to create or manage alarm lifecycles.
 
 # Experiment 03
 
+Tool used for load testing: https://github.com/indigo423/syslog-load-testing
+
 ## Configuration
 
 ```

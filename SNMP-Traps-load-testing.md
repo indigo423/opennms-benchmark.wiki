@@ -27,6 +27,8 @@ As a SNMP trap example the `uei.opennms.org/generic/traps/SNMP_Cold_Start` is ge
 
 # Experiment 02
 
+Tool used for load testing: https://github.com/indigo423/snmp-load-testing
+
 ## Goal
 
 * Collectd load behavior by increasing workload incrementally
