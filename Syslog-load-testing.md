@@ -2,14 +2,13 @@ This scenario for this experiment is for the use case when OpenNMS is running in
 The Minion is used as an Syslog receiver.
 Received Syslog messages are persisted in the OpenNMS database and forwarded to Kafka into the events topic.
 OpenNMS Alarmd is not configured to create or manage alarm lifecycles.
-As a Syslog example the `uei.opennms.org/generic/traps/SNMP_Cold_Start` is generated.
 
-![](./assets/experiment-02/snmp-trap-load-test.drawio.png)
+![](./assets/experiment-03/syslog-load-test.drawio.png)
 
 ## 🎯 Goals
 
 * Identify how many Syslog messages can be reliably processed without data loss
-* Use standard settings for Syslgod
+* Use standard settings for Syslogd
 * Capture performance characteristics for the main parts:
   * Database: CPU, Memory, Load, Network
   * Core: CPU,Memory, Load, Network
@@ -124,7 +123,7 @@ max_parallel_maintenance_workers = 2
 
 ## Configuration files
 
-* [OpenNMS Core](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmptraps/roles/core/files)
+* [OpenNMS Core](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_syslog/roles/core/files)
 * [OpenNMS Minion](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmptraps/roles/minion/files)
 
 ## Requisition
@@ -152,11 +151,11 @@ Load is increased by sending various Syslog messages in batches to the Minion.
 
 Measurements taken from Syslog running on the Core system, persisting the events into the PosgreSQL database.
 
-| Test plan           | Action         | Finished Sending              | Trapd Processing time  | Traps per second | In database |
-|:--------------------|:---------------|:------------------------------|:----------------------:|:----------------:|:-----------:|
-| 2025-08-08 12:36:00 | start batch 01 | 2025-08-05 12:51:15 [16m 15s] |        16m 30s         |       ~97        |   90.000    |
-| 2025-08-08 22:45:15 | start batch 02 | 2025-08-05 23:02:45 [17m 30s] |        17m 30s         |       ~460       |   450.000   |
-| 2025-08-08 23:08:00 | start batch 03 | 2025-08-05 23:25:45 [17m 45s] |        17m 45s         |       ~890       |   900.000   |
+| Test plan           | Action         | Finished Sending              | Syslog Processing time | Syslog per second | In database |
+|:--------------------|:---------------|:------------------------------|:----------------------:|:-----------------:|:-----------:|
+| 2025-08-08 12:36:00 | start batch 01 | 2025-08-05 12:51:15 [16m 15s] |        16m 30s         |        ~97        |   90.000    |
+| 2025-08-08 22:45:15 | start batch 02 | 2025-08-05 23:02:45 [17m 30s] |        17m 30s         |       ~460        |   450.000   |
+| 2025-08-08 23:08:00 | start batch 03 | 2025-08-05 23:25:45 [17m 45s] |        17m 45s         |       ~890        |   900.000   |
 
 | Reporting time | 2025-08-05 22:10:00 to 2025-08-06 00:25:00 |
 |:---------------|:-------------------------------------------|

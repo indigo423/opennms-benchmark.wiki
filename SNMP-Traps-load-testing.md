@@ -117,8 +117,8 @@ max_parallel_maintenance_workers = 2
 
 ## Configuration files
 
-* [OpenNMS Core](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmptraps/roles/core/files)
-* [OpenNMS Minion](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_pm_snmptraps/roles/minion/files)
+* [OpenNMS Core](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_snmptraps/roles/core/files)
+* [OpenNMS Minion](https://github.com/opennms-forge/opennms-benchmark/tree/main/experiments/c1km1_4c16g_kfk_snmptraps/roles/minion/files)
 
 ## Requisition
 
