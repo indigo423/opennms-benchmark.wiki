@@ -141,28 +141,12 @@ Load is increased by sending various Syslog messages in batches to the Minion.
 > [!NOTE]
 > The measurements are taken from a 15 second sampling window.
 
-| Batch | volume                           | Traps total per batch | Load Duration     |
-|:-----:|----------------------------------|:----------------------|-------------------|
-|  01   | ~100 syslog messages per second  | 90.000                | 16m 15s to Minion |
-|  02   | ~500 syslogs messages per second | 450.000               | 17m 30s to Minion |
-|  03   | ~9000 syslog messages per second | 3.600.000             | 17m 45s to Core   |
-
-# Result Assets
-
-Measurements taken from Syslog running on the Core system, persisting the events into the PosgreSQL database.
-
-| Test plan           | Action         | Finished Sending              | Syslog Processing time | Syslog per second | In database |
-|:--------------------|:---------------|:------------------------------|:----------------------:|:-----------------:|:-----------:|
-| 2025-08-08 12:36:00 | start batch 01 | 2025-08-05 12:51:15 [16m 15s] |        16m 30s         |        ~97        |   90.000    |
-| 2025-08-08 22:45:15 | start batch 02 | 2025-08-05 23:02:45 [17m 30s] |        17m 30s         |       ~460        |   450.000   |
-| 2025-08-08 23:08:00 | start batch 03 | 2025-08-05 23:25:45 [17m 45s] |        17m 45s         |       ~890        |   900.000   |
-
-| Reporting time | 2025-08-05 22:10:00 to 2025-08-06 00:25:00 |
-|:---------------|:-------------------------------------------|
-
-> [!NOTE]
-> The time for the systems and database is UTC.
-> Grafana used UTC+2 for the reporting which explains the 2 hour time difference in the SQL queries.
+| Batch | volume                            | Traps total per batch | Load Duration  | Processing Duration   |
+|:-----:|-----------------------------------|:----------------------|----------------|-----------------------|
+|  01   | ~100 syslog messages per second   | 90.000                | ~15m to Minion | ~15m                  |
+|  02   | ~500 syslogs messages per second  | 450.000               | ~15m to Minion | ~40m                  |
+|  03   | ~1000 syslogs messages per second | 450.000               | ~15m to Minion | ~55m                  |
+|  04   | ~9000 syslog messages per second  | 3.600.000             | ~15m to Core   | terminated after 45 m |
 
 ## OpenNMS Internal Metrics
 
